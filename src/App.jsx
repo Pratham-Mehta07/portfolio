@@ -504,9 +504,9 @@ export default function App() {
       </section>
 
       {/* SKILLS with animated design (blobs + orbit icons + fade-in cards) */}
-      <section id="skills" className="py-32 bg-black relative overflow-hidden">
+      {/* <section id="skills" className="py-32 bg-black relative overflow-hidden">
         {/* animated blobs */}
-        <div className="absolute top-16 left-10 w-96 h-96 bg-purple-700/20 rounded-full blur-3xl animate-pulse-slow" />
+      {/* <div className="absolute top-16 left-10 w-96 h-96 bg-purple-700/20 rounded-full blur-3xl animate-pulse-slow" />
         <div className="absolute bottom-8 right-12 w-80 h-80 bg-pink-600/20 rounded-full blur-3xl animate-pulse-slow" />
 
         <div className="relative z-10 max-w-6xl mx-auto px-6">
@@ -546,7 +546,7 @@ export default function App() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* CONTACT */}
       <section
