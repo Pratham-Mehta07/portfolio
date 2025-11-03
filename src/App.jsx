@@ -125,7 +125,7 @@ export default function App() {
           </div>
 
           <div className="hidden md:flex items-center gap-8">
-            {["home", "about", "skills", "projects", "contact"].map((id) => (
+            {["home", "about", "projects", "contact"].map((id) => (
               <button
                 key={id}
                 onClick={() => scrollTo(id)}
