@@ -111,19 +111,28 @@ export default function App() {
     }),
   };
 
+  const [pfpOpen, setPfpOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 antialiased overflow-x-hidden">
       {/* NAVBAR */}
       <nav className="fixed top-0 inset-x-0 z-50 border-b border-slate-800/70 bg-slate-950/80 backdrop-blur-xl">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-          {/* Brand */}
+          {/* Brand + avatar */}
           <button
-            onClick={() => scrollTo("home")}
+            onClick={() => setPfpOpen(true)}
             className="flex items-center gap-3 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-purple-500 via-violet-500 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-purple-900/40">
-              <Code2 size={18} />
+            <div className="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-purple-500 via-violet-500 to-indigo-500 p-[2px] shadow-md shadow-purple-900/40">
+              <div className="w-full h-full rounded-2xl bg-slate-950 overflow-hidden flex items-center justify-center">
+                <img
+                  src="/passport photo.jpg"
+                  alt="Pratham Mehta"
+                  className="w-full h-full object-cover object-[50%_20%]"
+                />
+              </div>
             </div>
+
             <div className="flex flex-col items-start">
               <span className="text-sm font-semibold tracking-tight">
                 Pratham Mehta
@@ -198,6 +207,25 @@ export default function App() {
           </div>
         )}
       </nav>
+
+      {/* PFP MODAL – keep this OUTSIDE the <nav> */}
+      {pfpOpen && (
+        <div
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 backdrop-blur-sm animate-fadeIn"
+          onClick={() => setPfpOpen(false)}
+        >
+          <div
+            className="max-w-xs w-[85vw] sm:w-80 rounded-2xl overflow-hidden shadow-2xl animate-scaleIn"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <img
+              src="/passport photo.jpg"
+              alt="Profile Full View"
+              className="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      )}
 
       {/* HERO */}
       <header
